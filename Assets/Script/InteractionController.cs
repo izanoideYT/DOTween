@@ -104,19 +104,18 @@ public class InteractionController : MonoBehaviour
 
         interactionSequence = DOTween.Sequence();
 
-        // ACCION 1: El cubo azul se prepara
+        
         interactionSequence.Append(
             cuboAzul.DOScale(escalaCargaAzul, duracionCarga)
                 .SetEase(Ease.OutQuad)
         );
 
-        // ACCION 2: El cubo azul se lanza hacia el rojo
         interactionSequence.Append(
             cuboAzul.DOMove(posicionAtaque, duracionAtaque)
                 .SetEase(Ease.InQuad)
         );
 
-        // ACCION 3: El cubo azul gira durante el ataque
+        
         interactionSequence.Join(
             cuboAzul.DORotate(
                 rotacionInicialAzul.eulerAngles + new Vector3(0, 360, 0),
@@ -125,16 +124,15 @@ public class InteractionController : MonoBehaviour
             ).SetEase(Ease.OutQuad)
         );
 
-        // TIME DILATION: Ralentizamos el tiempo justo antes del impacto
         interactionSequence.AppendCallback(StartTimeDilation);
 
-        // ACCION 4: El cubo rojo recibe el impacto y retrocede
+       
         interactionSequence.Append(
             cuboRojo.DOMove(posicionRetroceso, duracionImpacto)
                 .SetEase(Ease.OutBack)
         );
 
-        // Compresion del cubo rojo
+       
         interactionSequence.Join(
             cuboRojo.DOScale(
                 escalaImpactoRojo,
@@ -142,7 +140,6 @@ public class InteractionController : MonoBehaviour
             ).SetEase(Ease.OutQuad)
         );
 
-        // Temblor al recibir el golpe
         interactionSequence.Join(
             cuboRojo.DOShakePosition(
                 duracionImpacto,
@@ -154,7 +151,7 @@ public class InteractionController : MonoBehaviour
             )
         );
 
-        // Reaccion de rotacion
+
         interactionSequence.Join(
             cuboRojo.DOPunchRotation(
                 new Vector3(0, 0, intensidadRotacion),
@@ -164,7 +161,7 @@ public class InteractionController : MonoBehaviour
             )
         );
 
-        // ACCION 5: Destello blanco de ambos cubos
+
         interactionSequence.Join(
             materialAzul.DOColor(Color.white, 0.1f)
         );
@@ -173,7 +170,7 @@ public class InteractionController : MonoBehaviour
             materialRojo.DOColor(Color.white, 0.1f)
         );
 
-        // Recuperacion de los colores
+      
         interactionSequence.Append(
             materialAzul.DOColor(colorInicialAzul, 0.2f)
         );
@@ -182,8 +179,7 @@ public class InteractionController : MonoBehaviour
             materialRojo.DOColor(colorInicialRojo, 0.2f)
         );
 
-        // ACCION 6: Recuperacion de escalas y rotaciones
-        // Las posiciones se conservan al terminar
+     
         interactionSequence.Append(
             cuboAzul.DOScale(escalaInicialAzul, duracionRecuperacion)
                 .SetEase(Ease.OutBack)
@@ -219,10 +215,10 @@ public class InteractionController : MonoBehaviour
 
         timeDilationSequence = DOTween.Sequence();
 
-        // Esta secuencia utiliza tiempo independiente
+        
         timeDilationSequence.SetUpdate(true);
 
-        // Entrada progresiva en camara lenta
+        
         timeDilationSequence.Append(
             DOTween.To(
                 () => Time.timeScale,
@@ -232,10 +228,10 @@ public class InteractionController : MonoBehaviour
             )
         );
 
-        // Mantenemos brevemente la camara lenta
+       
         timeDilationSequence.AppendInterval(duracionLenta);
 
-        // Recuperamos la velocidad normal
+        
         timeDilationSequence.Append(
             DOTween.To(
                 () => Time.timeScale,
@@ -265,7 +261,7 @@ public class InteractionController : MonoBehaviour
             timeDilationSequence = null;
         }
 
-        // Restauramos siempre la velocidad del tiempo
+        
         Time.timeScale = tiempoEscalaOriginal;
 
         cuboAzul.position = posicionInicialAzul;

@@ -94,19 +94,19 @@ public class JumpController : MonoBehaviour
 
         saltoSequence = DOTween.Sequence();
 
-        // ACCION 1: Anticipacion y compresion
+
         saltoSequence.Append(
             transform.DOScale(escalaCarga, duracionCarga)
                 .SetEase(Ease.OutQuad)
         );
 
-        // ACCION 2: Recuperacion antes del salto
+
         saltoSequence.Append(
             transform.DOScale(escalaInicial, duracionRecuperacion)
                 .SetEase(Ease.OutBack)
         );
 
-        // ACCION 3: Salto hacia la plataforma
+   
         saltoSequence.Append(
             transform.DOJump(
                 posicionAterrizaje,
@@ -116,7 +116,7 @@ public class JumpController : MonoBehaviour
             ).SetEase(Ease.OutQuad)
         );
 
-        // ACCION 4: Estiramiento durante el despegue
+       
         saltoSequence.Join(
             transform.DOScale(
                 escalaEstirada,
@@ -124,7 +124,7 @@ public class JumpController : MonoBehaviour
             ).SetEase(Ease.OutQuad)
         );
 
-        // ACCION 5: Recuperacion de escala durante el vuelo
+        
         saltoSequence.Insert(
             duracionCarga
                 + duracionRecuperacion
@@ -133,7 +133,7 @@ public class JumpController : MonoBehaviour
                 .SetEase(Ease.OutBack)
         );
 
-        // ACCION 6: Rotacion al acercarse a la plataforma
+       
         float inicioRotacion = duracionSalto * momentoInicioRotacion;
 
         saltoSequence.Insert(
@@ -145,7 +145,7 @@ public class JumpController : MonoBehaviour
             ).SetEase(Ease.OutQuad)
         );
 
-        // ACCION 7: Recuperacion de la rotacion al aterrizar
+        
         saltoSequence.Append(
             transform.DORotate(
                 rotacionInicial.eulerAngles,
@@ -168,7 +168,7 @@ public class JumpController : MonoBehaviour
         Vector3 escalaImpactoDestino = escalaDestinoInicial
             * compresionPlataforma;
 
-        // ACCION 8: Impacto visual en la plataforma
+        
         saltoSequence.Append(
             destino.DOScale(
                 escalaImpactoDestino,
@@ -176,13 +176,13 @@ public class JumpController : MonoBehaviour
             ).SetEase(Ease.OutQuad)
         );
 
-        // ACCION 9: Compresion del cubo al aterrizar
+        
         saltoSequence.Join(
             transform.DOScale(escalaAterrizaje, 0.18f)
                 .SetEase(Ease.OutQuad)
         );
 
-        // ACCION 10: Destello del cubo y de la plataforma
+        
         saltoSequence.Join(
             materialCubo.DOColor(Color.white, 0.08f)
         );
@@ -191,7 +191,7 @@ public class JumpController : MonoBehaviour
             materialDestino.DOColor(Color.white, 0.08f)
         );
 
-        // ACCION 11: Recuperacion de la plataforma y colores
+        
         saltoSequence.Append(
             destino.DOScale(escalaDestinoInicial, 0.18f)
                 .SetEase(Ease.OutBack)
@@ -205,19 +205,19 @@ public class JumpController : MonoBehaviour
             materialDestino.DOColor(colorInicialDestino, 0.18f)
         );
 
-        // ACCION 12: Primer rebote
+        
         saltoSequence.Append(
             transform.DOScale(escalaOvershoot, 0.15f)
                 .SetEase(Ease.OutQuad)
         );
 
-        // ACCION 13: Estabilizacion
+        
         saltoSequence.Append(
             transform.DOScale(escalaInicial, 0.2f)
                 .SetEase(Ease.OutBack)
         );
 
-        // ACCION 14: Segundo rebote
+       
         saltoSequence.Append(
             transform.DOScale(
                 escalaAterrizaje = new Vector3(1f, 0.8f, 1f),
@@ -230,7 +230,7 @@ public class JumpController : MonoBehaviour
                 .SetEase(Ease.OutBack)
         );
 
-        // ACCION 15: Ultimo rebote y estabilizacion final
+        
         saltoSequence.Append(
             transform.DOScale(
                 escalaInicial = new Vector3(1.05f, 0.95f, 1.05f),

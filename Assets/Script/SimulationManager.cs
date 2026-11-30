@@ -7,21 +7,21 @@ public class SimulationManager : MonoBehaviour
     [SerializeField] private JumpController jumpController;
     [SerializeField] private InteractionController interactionController;
 
-    // PLAY GENERAL
+    
     public void PlayAll()
     {
         jumpController.PlayJump();
         interactionController.PlayInteraction();
     }
 
-    // RESET GENERAL
+    
     public void ResetAll()
     {
         jumpController.ResetJump();
         interactionController.ResetInteraction();
     }
 
-    // CONTROL DEL SALTO
+    
     public void PlayJump()
     {
         jumpController.PlayJump();
@@ -32,7 +32,7 @@ public class SimulationManager : MonoBehaviour
         jumpController.ResetJump();
     }
 
-    // CONTROL DE LA INTERACCION
+    
     public void PlayInteraction()
     {
         interactionController.PlayInteraction();
